@@ -1,0 +1,237 @@
+{
+  "departments": [
+    {
+      "code": "GEN",
+      "name": "General Medicine",
+      "doctor": "Dr. Sarah Jenkins (MBBS, MD)",
+      "room": "Room 101, Ground Floor",
+      "description": "General checkups, seasonal infections, fever, and routine prescriptions.",
+      "avg_minutes": 8
+    },
+    {
+      "code": "CAR",
+      "name": "Cardiology",
+      "doctor": "Dr. Robert Chen (DM Cardiology)",
+      "room": "Room 204, Level 2",
+      "description": "Heart assessments, ECG reviews, blood pressure management, and follow-ups.",
+      "avg_minutes": 15
+    },
+    {
+      "code": "ORT",
+      "name": "Orthopedics",
+      "doctor": "Dr. Anita Desai (MS Ortho)",
+      "room": "Room 108, Level 1",
+      "description": "Joint pains, spine issues, bone fractures, sprains, and sports injuries.",
+      "avg_minutes": 12
+    },
+    {
+      "code": "DER",
+      "name": "Dermatology",
+      "doctor": "Dr. Marcus Vance (MD Dermatology)",
+      "room": "Room 210, Level 2",
+      "description": "Skin health, rashes, hair and scalp treatments, and allergy evaluations.",
+      "avg_minutes": 10
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "name": "Rahul Sharma",
+      "mobile": "9876543210",
+      "created_at": "2026-11-18 11:41:29"
+    },
+    {
+      "id": 2,
+      "name": "Priya Patel",
+      "mobile": "9812345678",
+      "created_at": "2026-11-18 12:11:29"
+    },
+    {
+      "id": 3,
+      "name": "Amit Kumar",
+      "mobile": "9823456789",
+      "created_at": "2026-11-18 12:41:29"
+    },
+    {
+      "id": 4,
+      "name": "Sneha Gupta",
+      "mobile": "9834567890",
+      "created_at": "2026-11-18 12:56:29"
+    },
+    {
+      "id": 5,
+      "name": "David Wilson",
+      "mobile": "9845678901",
+      "created_at": "2026-11-18 13:11:29"
+    },
+    {
+      "id": 6,
+      "name": "Ananya Roy",
+      "mobile": "9856789012",
+      "created_at": "2026-11-18 13:41:29"
+    },
+    {
+      "id": 7,
+      "name": "Vikram Malhotra",
+      "mobile": "9867890123",
+      "created_at": "2026-11-18 14:01:29"
+    },
+    {
+      "id": 8,
+      "name": "Meera Joshi",
+      "mobile": "9878901234",
+      "created_at": "2026-11-18 14:16:29"
+    },
+    {
+      "id": 9,
+      "name": "kripa solanki",
+      "mobile": "8839520313",
+      "created_at": "2026-11-18 15:04:59"
+    },
+    {
+      "id": 10,
+      "name": "kripa",
+      "mobile": "8839520313",
+      "created_at": "2026-11-18 15:55:44"
+    }
+  ],
+  "tokens": [
+    {
+      "id": 1,
+      "token_code": "GEN-001",
+      "token_number": 1,
+      "department_code": "GEN",
+      "patient_name": "Rahul Sharma",
+      "mobile": "9876543210",
+      "status": "Completed",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 12:31:29",
+      "called_at": "2026-11-18 12:41:29",
+      "completed_at": "2026-11-18 12:51:29"
+    },
+    {
+      "id": 2,
+      "token_code": "GEN-002",
+      "token_number": 2,
+      "department_code": "GEN",
+      "patient_name": "Amit Kumar",
+      "mobile": "9823456789",
+      "status": "Serving",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 13:56:29",
+      "called_at": "2026-11-18 14:35:29",
+      "completed_at": null
+    },
+    {
+      "id": 3,
+      "token_code": "GEN-003",
+      "token_number": 3,
+      "department_code": "GEN",
+      "patient_name": "Vikram Malhotra",
+      "mobile": "9867890123",
+      "status": "Waiting",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 14:21:29",
+      "called_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 4,
+      "token_code": "CAR-001",
+      "token_number": 1,
+      "department_code": "CAR",
+      "patient_name": "Priya Patel",
+      "mobile": "9812345678",
+      "status": "Serving",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 13:51:29",
+      "called_at": "2026-11-18 14:31:29",
+      "completed_at": null
+    },
+    {
+      "id": 5,
+      "token_code": "CAR-002",
+      "token_number": 2,
+      "department_code": "CAR",
+      "patient_name": "Sneha Gupta",
+      "mobile": "9834567890",
+      "status": "Waiting",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 14:11:29",
+      "called_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 6,
+      "token_code": "ORT-001",
+      "token_number": 1,
+      "department_code": "ORT",
+      "patient_name": "David Wilson",
+      "mobile": "9845678901",
+      "status": "Completed",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 13:11:29",
+      "called_at": "2026-11-18 13:26:29",
+      "completed_at": "2026-11-18 13:41:29"
+    },
+    {
+      "id": 7,
+      "token_code": "ORT-002",
+      "token_number": 2,
+      "department_code": "ORT",
+      "patient_name": "Ananya Roy",
+      "mobile": "9856789012",
+      "status": "Waiting",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 14:06:29",
+      "called_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 8,
+      "token_code": "DER-001",
+      "token_number": 1,
+      "department_code": "DER",
+      "patient_name": "Meera Joshi",
+      "mobile": "9878901234",
+      "status": "Waiting",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 14:16:29",
+      "called_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 9,
+      "token_code": "GEN-004",
+      "token_number": 4,
+      "department_code": "GEN",
+      "patient_name": "kripa solanki",
+      "mobile": "8839520313",
+      "status": "Cancelled",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 15:04:59",
+      "called_at": null,
+      "completed_at": "2026-11-18 15:06:58"
+    },
+    {
+      "id": 10,
+      "token_code": "GEN-005",
+      "token_number": 5,
+      "department_code": "GEN",
+      "patient_name": "kripa",
+      "mobile": "8839520313",
+      "status": "Waiting",
+      "date": "2026-11-18",
+      "joined_at": "2026-11-18 15:55:44",
+      "called_at": null,
+      "completed_at": null
+    }
+  ],
+  "last_token_id": 10,
+  "last_patient_id": 10,
+  "admin": {
+    "username": "admin",
+    "password": "admin123",
+    "full_name": "Dr. Administrator"
+  }
+}

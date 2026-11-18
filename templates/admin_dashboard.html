@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Queue desk · Careline{% endblock %}
+{% block body_class %}app-body{% endblock %}
+{% block body %}
+<div class="shell" id="desk" data-can-prioritize="{{ 1 if current_admin.can_prioritize else 0 }}">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="28" height="28">
+      <div>
+        <strong>Careline</strong>
+        <small>Staff desk</small>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a class="is-active" href="{{ url_for('admin_dashboard') }}">Queue desk</a>
+      <a href="{{ url_for('admin_analytics') }}">Analytics</a>
+      <a href="{{ url_for('index') }}">Public site</a>
+    </nav>
+    <div class="dept-switch" id="dept-switch" aria-label="Departments"></div>
+    <div class="sidebar-foot">
+      <p>{{ current_admin.name }}</p>
+      <p class="fine">{{ current_admin.role }}{% if not current_admin.can_prioritize %} · cannot set priority{% endif %}</p>
+      <form method="post" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-quiet" type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+  <section class="workspace">
+    <header class="workspace-head">
+      <div>
+        <p class="eyebrow">Outpatient desk</p>
+        <h1 id="desk-title">Queue</h1>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-secondary" id="reset-open" type="button">Reset queue</button>
+      </div>
+    </header>
+    <div class="kpi-row" id="kpi-row">
+      <article class="kpi"><span>Registered patients</span><strong id="kpi-registered">—</strong></article>
+      <article class="kpi"><span>Waiting now</span><strong id="kpi-waiting">—</strong></article>
+      <article class="kpi"><span>Being served</span><strong id="kpi-serving">—</strong></article>
+      <article class="kpi"><span>Completed today</span><strong id="kpi-completed">—</strong></article>
+      <article class="kpi"><span>Average wait today</span><strong id="kpi-wait">—</strong></article>
+    </div>
+    <div class="desk-grid">
+      <article class="card serve-card">
+        <p class="eyebrow">Counter</p>
+        <div id="serve-box">
+          <p class="muted">Loading the counter…</p>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary" id="call-next" type="button">Call next</button>
+          <button class="btn btn-secondary" id="skip-token" type="button">Skip token</button>
+          <button class="btn btn-secondary" id="complete-service" type="button">Complete service</button>
+        </div>
+        <p class="fine" id="action-help">Choose a department to run the counter.</p>
+      </article>
+      <article class="card activity-card">
+        <p class="eyebrow">Recent activity</p>
+        <ul class="activity" id="activity-list"></ul>
+      </article>
+    </div>
+    <section class="card queue-card">
+      <div class="queue-toolbar">
+        <div class="chips" id="status-chips" role="tablist">
+          <button type="button" class="chip is-active" data-status="waiting">Waiting</button>
+          <button type="button" class="chip" data-status="serving">Serving</button>
+          <button type="button" class="chip" data-status="completed">Completed</button>
+          <button type="button" class="chip" data-status="skipped">Skipped</button>
+          <button type="button" class="chip" data-status="cancelled">Cancelled</button>
+          <button type="button" class="chip" data-status="all">All</button>
+        </div>
+        <label class="search">
+          <span class="sr-only">Search patients</span>
+          <input id="queue-search" type="search" placeholder="Search name, mobile, or token">
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Patient</th>
+              <th>Department</th>
+              <th>Service</th>
+              <th>Ahead</th>
+              <th>Wait</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="queue-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-inline" id="queue-empty" hidden>No patients match this view.</p>
+    </section>
+  </section>
+</div>
+<div class="modal" id="detail-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <button class="modal-close" type="button" data-close="detail-modal">Close</button>
+    <p class="eyebrow">Patient</p>
+    <h2 id="detail-title">Token</h2>
+    <div id="detail-body"></div>
+  </div>
+</div>
+<div class="modal" id="reset-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <button class="modal-close" type="button" data-close="reset-modal">Close</button>
+    <p class="eyebrow">Clear the active line</p>
+    <h2 id="reset-title">Reset this department queue?</h2>
+    <p>Waiting and serving tokens in the selected department will be cancelled. Completed visits stay in the history.</p>
+    <label for="reset-confirm">Type RESET to confirm</label>
+    <input id="reset-confirm" autocomplete="off">
+    <div class="action-row">
+      <button class="btn btn-danger" id="reset-go" type="button">Reset queue</button>
+      <button class="btn btn-secondary" type="button" data-close="reset-modal">Keep the queue</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/socket.io.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Staff sign in · Careline{% endblock %}
+{% block body_class %}login-body{% endblock %}
+{% block body %}
+<main class="login-shell">
+  <section class="login-copy">
+    <a class="brand brand-light" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="32" height="32">
+      <span>
+        <strong>Careline</strong>
+        <small>Staff desk</small>
+      </span>
+    </a>
+    <h1>Call the next patient without a paper list.</h1>
+    <p>Each department has its own line. Complete a visit, skip someone who is not here, or let a supervisor move a priority case forward.</p>
+    <dl>
+      <div><dt>Centre</dt><dd>{{ clinic.name }}</dd></div>
+      <div><dt>Hours</dt><dd>{{ clinic.hours }}</dd></div>
+    </dl>
+  </section>
+  <section class="login-panel">
+    <h2>Sign in</h2>
+    <p>Use a staff account. Patients do not sign in here.</p>
+    {% if error %}<p class="banner banner-error">{{ error }}</p>{% endif %}
+    <form class="form" method="post" data-lock>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Enter the desk</button>
+    </form>
+    <div class="demo-accounts">
+      <p>Demonstration accounts</p>
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+        </thead>
+        <tbody>
+          {% for account in accounts %}
+            <tr>
+              <td>{{ account.role_label }}</td>
+              <td class="mono">{{ account.username }}</td>
+              <td class="mono">{{ account.password }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="fine">Only the supervisor account can mark a waiting patient as priority. Passwords are stored as hashes.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

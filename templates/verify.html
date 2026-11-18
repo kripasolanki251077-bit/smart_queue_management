@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Verify token · Careline{% endblock %}
+{% block body %}
+{% include "partials/public_header.html" %}
+<main class="page">
+  <div class="wrap narrow">
+    <p class="eyebrow">Desk verification</p>
+    {% if visit %}
+      <h1 class="mono token-title">{{ visit.token_code }}</h1>
+      <span class="status status-{{ visit.status }}">{{ visit.status_label }}</span>
+      <div class="card verify-card">
+        <dl class="meta-list">
+          <div><dt>Patient</dt><dd>{{ visit.patient_name }}</dd></div>
+          <div><dt>Mobile</dt><dd>{{ visit.mobile_masked }}</dd></div>
+          <div><dt>Department</dt><dd>{{ visit.department.name }}</dd></div>
+          <div><dt>Where</dt><dd>{{ visit.department.floor }}</dd></div>
+          <div><dt>Service</dt><dd>{{ visit.service.name }}</dd></div>
+          <div><dt>Joined</dt><dd>{{ visit.joined_at }}</dd></div>
+          {% if visit.is_priority %}
+            <div><dt>Order</dt><dd>Priority</dd></div>
+          {% endif %}
+        </dl>
+        <p class="fine">Match the name with the person at the counter before the consultation starts.</p>
+      </div>
+    {% else %}
+      <div class="empty card">
+        <h1>This QR code is not recognised</h1>
+        <p>Reference {{ public_ref }} is not in the clinic register. Ask the patient to open their token page again.</p>
+      </div>
+    {% endif %}
+  </div>
+</main>
+{% include "partials/public_footer.html" %}
+{% endblock %}

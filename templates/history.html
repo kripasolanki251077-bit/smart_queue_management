@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Queue history · Careline{% endblock %}
+{% block body %}
+{% include "partials/public_header.html" %}
+<main class="page">
+  <div class="wrap narrow">
+    <p class="eyebrow">Patient record</p>
+    <h1>Queue history</h1>
+    <p class="lede">Enter the mobile number used to join. This demonstration looks the number up directly. It is not a substitute for a patient portal login.</p>
+    <form class="card form inline-form" method="get" action="{{ url_for('history') }}">
+      <div class="field">
+        <label for="mobile">Mobile number</label>
+        <input id="mobile" name="mobile" value="{{ mobile }}" inputmode="numeric" maxlength="14" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Show history</button>
+    </form>
+    {% if result and not result.ok %}
+      <p class="banner banner-error">{{ result.error }}</p>
+    {% elif result and result.ok %}
+      <p class="result-count">Visits for {{ result.mobile_masked }}</p>
+      {% if result.visits %}
+        <div class="table-wrap card">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Department</th>
+                <th>Service</th>
+                <th>Joined</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for visit in result.visits %}
+                <tr>
+                  <td><a class="mono" href="{{ url_for('tracking', public_ref=visit.public_ref) }}">{{ visit.token_code }}</a></td>
+                  <td>{{ visit.department_name }}</td>
+                  <td>{{ visit.service_name }}</td>
+                  <td>{{ visit.joined_at }}</td>
+                  <td><span class="status status-{{ visit.status }}">{{ visit.status_label }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty card">
+          <h2>No visits for this number</h2>
+          <p>Check the digits, or join a queue if this is your first visit.</p>
+          <a class="btn btn-primary" href="{{ url_for('join') }}">Join virtual queue</a>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</main>
+{% include "partials/public_footer.html" %}
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ visit.token_code }} · Careline{% endblock %}
+{% block body_class %}ticket-page{% endblock %}
+{% block body %}
+{% include "partials/public_header.html" %}
+<main class="page"
+      id="ticket"
+      data-ref="{{ visit.public_ref }}"
+      data-department="{{ visit.department.id }}"
+      data-status="{{ visit.status }}">
+  <div class="wrap">
+    {% include "partials/flashes.html" %}
+    <div class="ticket-layout">
+      <section class="ticket card" aria-live="polite">
+        <div class="ticket-top">
+          <div>
+            <p class="eyebrow" id="department-name">{{ visit.department.name }}</p>
+            <p class="token mono" id="token-code">{{ visit.token_code }}</p>
+            <p class="ticket-service" id="service-name">{{ visit.service.name }} · {{ visit.department.floor }}</p>
+          </div>
+          <span class="status status-{{ visit.status }}" id="status-pill">{{ visit.status_label }}</span>
+        </div>
+        <div class="metric-row">
+          <div>
+            <span>Now serving</span>
+            <strong class="mono" id="now-serving">{{ visit.now_serving or "—" }}</strong>
+          </div>
+          <div>
+            <span>People ahead</span>
+            <strong id="people-ahead">{{ visit.people_ahead }}</strong>
+          </div>
+          <div>
+            <span>Estimated wait</span>
+            <strong id="eta">{% if visit.status == "waiting" %}{{ visit.estimated_minutes }} min{% else %}—{% endif %}</strong>
+          </div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-labels">
+            <span id="place-label">
+              {% if visit.status == "waiting" %}You are {{ visit.place }} in this line{% elif visit.status == "serving" %}Please come to the desk{% else %}This visit is closed{% endif %}
+            </span>
+            <span id="priority-flag" class="{% if not visit.is_priority %}is-hidden{% endif %}">Priority</span>
+          </div>
+          <div class="progress" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill" style="width: {{ visit.progress }}%"></div>
+          </div>
+        </div>
+        <dl class="meta-list">
+          <div><dt>Patient</dt><dd id="patient-name">{{ visit.patient_name }}</dd></div>
+          <div><dt>Mobile</dt><dd>{{ visit.mobile_masked }}</dd></div>
+          <div><dt>Joined</dt><dd id="joined-at">{{ visit.joined_at }}</dd></div>
+        </dl>
+      </section>
+      <aside class="card qr-card">
+        <h2>Show this at the desk</h2>
+        <img src="{{ url_for('visit_qr', public_ref=visit.public_ref) }}" alt="QR code for token {{ visit.token_code }}" width="220" height="220">
+        <p>The code opens a verification page with your token, department, and status.</p>
+        <button class="btn btn-secondary" id="notify-btn" type="button">Notify me when I am called</button>
+        <p class="fine" id="notify-note">Alerts stay in this browser. No SMS is sent.</p>
+        <form method="post" action="{{ url_for('cancel_visit', public_ref=visit.public_ref) }}" id="cancel-form" {% if not visit.can_cancel %}hidden{% endif %} data-confirm="Cancel this token? You will lose your place in line.">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-danger" type="submit">Cancel queue</button>
+        </form>
+        <p class="fine" id="cancel-note" {% if visit.can_cancel %}hidden{% endif %}>This token can no longer be cancelled.</p>
+        <a href="{{ url_for('history', mobile='') }}">Queue history</a>
+      </aside>
+    </div>
+  </div>
+</main>
+{% include "partials/public_footer.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/socket.io.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tracking.js') }}"></script>
+{% endblock %}

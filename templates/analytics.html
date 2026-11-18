@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Analytics · Careline{% endblock %}
+{% block body_class %}app-body{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="28" height="28">
+      <div>
+        <strong>Careline</strong>
+        <small>Staff desk</small>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a href="{{ url_for('admin_dashboard') }}">Queue desk</a>
+      <a class="is-active" href="{{ url_for('admin_analytics') }}">Analytics</a>
+      <a href="{{ url_for('index') }}">Public site</a>
+    </nav>
+    <div class="sidebar-foot">
+      <p>{{ current_admin.name }}</p>
+      <p class="fine">{{ current_admin.role }}</p>
+      <form method="post" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-quiet" type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+  <section class="workspace">
+    <header class="workspace-head">
+      <div>
+        <p class="eyebrow">Clinic performance</p>
+        <h1>How the queues are moving</h1>
+      </div>
+    </header>
+    <p class="lede analytics-intro" id="analytics-status">Loading figures from the register…</p>
+    <div class="chart-grid">
+      <article class="card chart-wide">
+        <h2>Daily patients</h2>
+        <p>Tokens created over the last seven days.</p>
+        <canvas id="chart-daily" height="120"></canvas>
+      </article>
+      <article class="card">
+        <h2>Completed and still open</h2>
+        <p>Today’s visits by outcome.</p>
+        <canvas id="chart-status" height="180"></canvas>
+      </article>
+      <article class="card">
+        <h2>By department</h2>
+        <p>Patients who joined each desk today.</p>
+        <canvas id="chart-dept" height="180"></canvas>
+      </article>
+      <article class="card">
+        <h2>Average waiting time</h2>
+        <p>Minutes from joining until the token was called, last seven days.</p>
+        <canvas id="chart-wait" height="180"></canvas>
+      </article>
+      <article class="card chart-wide">
+        <h2>Queue performance</h2>
+        <p>Average wait each day. A lower line means patients reached the desk sooner.</p>
+        <canvas id="chart-trend" height="120"></canvas>
+      </article>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vendor/socket.io.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

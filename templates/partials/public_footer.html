@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-lockup">Careline</p>
+      <p>The outpatient queue for {{ clinic.name }}. Patients keep their place from the phone. The desk calls one token at a time.</p>
+    </div>
+    <div>
+      <h2>Desk</h2>
+      <p>{{ clinic.address }}</p>
+      <p>{{ clinic.phone }}</p>
+      <p><a href="mailto:{{ clinic.email }}">{{ clinic.email }}</a></p>
+    </div>
+    <div>
+      <h2>For staff</h2>
+      <p><a href="{{ url_for('admin_login') }}">Open the staff desk</a></p>
+      <p><a href="{{ url_for('history') }}">Look up a token history</a></p>
+      <p class="fine">Browser alerts stay on this device. Careline does not send SMS or WhatsApp messages.</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {{ clinic.name }}. Demonstration prototype for outpatient flow.</p>
+  </div>
+</footer>

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Careline · Virtual queue for Harbourview{% endblock %}
+{% block body %}
+{% include "partials/public_header.html" %}
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Outpatient flow for {{ clinic.name }}</p>
+        <h1>Hold your place in line without sitting in the corridor.</h1>
+        <p class="lede">Careline gives each department its own token. You join from your phone, watch how many people are ahead, and come to the desk when your token is called.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ url_for('join') }}">Join virtual queue</a>
+          <a class="btn btn-secondary" href="#how">See the four steps</a>
+        </div>
+        <ul class="check-list">
+          <li>A fresh token number for each department, each day</li>
+          <li>Live position, estimated wait, and a QR code for the desk</li>
+          <li>The staff board updates the moment the next person is called</li>
+        </ul>
+      </div>
+      <aside class="board" aria-label="Live department board">
+        <div class="board-head">
+          <div>
+            <p class="eyebrow">Live board</p>
+            <h2>Departments right now</h2>
+          </div>
+          <span class="live-dot">Updating from the desk</span>
+        </div>
+        <ul class="board-list">
+          {% for department in departments %}
+            <li>
+              <div>
+                <strong>{{ department.name }}</strong>
+                <span>{{ department.floor_label }}</span>
+              </div>
+              <div class="board-meta">
+                <span class="mono">{{ department.now_serving or "—" }}</span>
+                <small>{{ department.waiting }} waiting</small>
+              </div>
+              <div class="board-wait">
+                {% if department.join_wait %}
+                  {{ department.join_wait }} min
+                {% else %}
+                  No wait
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="board-note">“Wait if you join now” uses the services already in that queue. Priority visits are called first.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From the car park to the consultation room</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span>01</span>
+          <h3>Choose the clinic</h3>
+          <p>Pick the department and the reason for the visit. A general follow-up and a fracture review do not share a line.</p>
+        </li>
+        <li>
+          <span>02</span>
+          <h3>Take your token</h3>
+          <p>Careline issues the next number for that department, such as CD-014, and a QR code the desk can scan.</p>
+        </li>
+        <li>
+          <span>03</span>
+          <h3>Wait somewhere quieter</h3>
+          <p>The page shows who is being served, how many people are ahead, and a time estimate based on each service.</p>
+        </li>
+        <li>
+          <span>04</span>
+          <h3>Walk in when called</h3>
+          <p>When the desk taps Call next, your screen changes immediately. Show the token or the QR code at the counter.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="benefits">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why clinics use it</p>
+        <h2>A calmer waiting room, and a desk that can see the line</h2>
+      </div>
+      <div class="benefit-grid">
+        <article>
+          <h3>Patients leave the corridor</h3>
+          <p>People can wait in the café, the car, or another chair. They still know whether they have ten minutes or forty.</p>
+        </article>
+        <article>
+          <h3>One list per specialty</h3>
+          <p>Cardiology does not get stuck behind laboratory report collection. Each desk calls only its own tokens.</p>
+        </article>
+        <article>
+          <h3>Supervisors can move a visit forward</h3>
+          <p>An authorised supervisor can mark a waiting patient as priority. Front-desk accounts cannot change the order.</p>
+        </article>
+        <article>
+          <h3>The record stays after the visit</h3>
+          <p>Completed, skipped, and cancelled tokens remain in the history, with the time they joined and the time they were called.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" id="departments">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Departments</p>
+        <h2>Eight desks, eight queues</h2>
+      </div>
+      <div class="dept-grid">
+        {% for department in departments %}
+          <a class="dept-card" href="{{ url_for('join', department=department.code) }}">
+            <div class="dept-top">
+              <span class="code-pill">{{ department.code }}</span>
+              <span class="muted">{{ department.waiting }} waiting</span>
+            </div>
+            <h3>{{ department.name }}</h3>
+            <p>{{ department.description }}</p>
+            <p class="dept-foot">{{ department.floor_label }} · about {{ department.avg_minutes }} min a visit</p>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stats-panel">
+      <div>
+        <p class="eyebrow">Today in the centre</p>
+        <h2>Numbers from the live register, not a sample chart.</h2>
+        <p class="lede">These figures come from tokens stored in the clinic database. They change when patients join and when staff complete a visit.</p>
+      </div>
+      <dl class="stat-grid">
+        <div>
+          <dt>Waiting now</dt>
+          <dd>{{ stats.waiting }}</dd>
+        </div>
+        <div>
+          <dt>Completed today</dt>
+          <dd>{{ stats.completed_today }}</dd>
+        </div>
+        <div>
+          <dt>Average wait today</dt>
+          <dd>{% if stats.average_wait is not none %}{{ stats.average_wait }}<span> min</span>{% else %}—{% endif %}</dd>
+        </div>
+        <div>
+          <dt>Patients registered</dt>
+          <dd>{{ stats.registered }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Need to be seen today?</h2>
+        <p>Join the department queue. Keep the token page open, or turn on a browser alert for when you are called.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('join') }}">Join virtual queue</a>
+    </div>
+  </section>
+</main>
+{% include "partials/public_footer.html" %}
+{% endblock %}

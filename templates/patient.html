@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Join the queue · Careline{% endblock %}
+{% block body %}
+{% include "partials/public_header.html" %}
+<main class="page">
+  <div class="wrap join-layout">
+    <div>
+      <p class="eyebrow">Patient registration</p>
+      <h1>Join a department queue</h1>
+      <p class="lede">Use the mobile number you can show at the desk. You will get a token for today and a page that follows your place in line.</p>
+      {% include "partials/flashes.html" %}
+      {% if errors.form %}
+        <p class="banner banner-error">{{ errors.form }}</p>
+      {% endif %}
+      {% if existing %}
+        <p class="banner banner-info">
+          Active token <strong class="mono">{{ existing.existing_code }}</strong>.
+          <a href="{{ url_for('tracking', public_ref=existing.existing_ref) }}">Open that token</a>
+        </p>
+      {% endif %}
+      <form class="card form" method="post" data-lock action="{{ url_for('join') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="full_name">Full name</label>
+          <input id="full_name" name="full_name" value="{{ values.full_name }}" maxlength="80" autocomplete="name" required>
+          {% if errors.full_name %}<p class="field-error">{{ errors.full_name }}</p>{% endif %}
+        </div>
+        <div class="field">
+          <label for="mobile">Mobile number</label>
+          <input id="mobile" name="mobile" value="{{ values.mobile }}" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit mobile" required>
+          {% if errors.mobile %}<p class="field-error">{{ errors.mobile }}</p>{% endif %}
+        </div>
+        <div class="field">
+          <label for="department_id">Department</label>
+          <select id="department_id" name="department_id" required>
+            <option value="">Select a department</option>
+            {% for department in departments %}
+              <option value="{{ department.id }}" {% if values.department_id|string == department.id|string %}selected{% endif %}>
+                {{ department.name }} · {{ department.floor_label }}
+              </option>
+            {% endfor %}
+          </select>
+          {% if errors.department %}<p class="field-error">{{ errors.department }}</p>{% endif %}
+        </div>
+        <div class="field">
+          <label for="service_id">Service</label>
+          <select id="service_id" name="service_id" required>
+            <option value="">Select a department first</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Join queue</button>
+        <p class="fine">One active token per mobile number in a department. You can cancel it before you are called.</p>
+      </form>
+    </div>
+    <aside class="side-note">
+      <h2>What you will receive</h2>
+      <ol>
+        <li>A department token such as PD-006.</li>
+        <li>A QR code that opens a verification page for the desk.</li>
+        <li>People ahead of you, and a wait based on those services.</li>
+      </ol>
+      <p>Desk hours are {{ clinic.hours|lower }}. You can still take a token outside those hours in this demonstration.</p>
+      <a href="{{ url_for('history') }}">Look up an earlier token</a>
+    </aside>
+  </div>
+</main>
+{% include "partials/public_footer.html" %}
+<script id="dept-data" type="application/json">{{ departments|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script>
+  const departments = JSON.parse(document.getElementById("dept-data").textContent);
+  const departmentSelect = document.getElementById("department_id");
+  const serviceSelect = document.getElementById("service_id");
+  const selectedService = "{{ values.service_id }}";
+
+  function fillServices() {
+    const department = departments.find((item) => String(item.id) === departmentSelect.value);
+    serviceSelect.innerHTML = "";
+    if (!department) {
+      serviceSelect.innerHTML = '<option value="">Select a department first</option>';
+      return;
+    }
+    const blank = document.createElement("option");
+    blank.value = "";
+    blank.textContent = "Select a service";
+    serviceSelect.appendChild(blank);
+    department.services.forEach((service) => {
+      const option = document.createElement("option");
+      option.value = service.id;
+      option.textContent = service.name + " · " + service.duration_minutes + " min";
+      if (String(service.id) === selectedService) option.selected = true;
+      serviceSelect.appendChild(option);
+    });
+  }
+
+  departmentSelect.addEventListener("change", () => {
+    serviceSelect.dataset.keep = "";
+    fillServices();
+  });
+  fillServices();
+</script>
+{% endblock %}

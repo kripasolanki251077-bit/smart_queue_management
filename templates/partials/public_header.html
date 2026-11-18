@@ -1,0 +1,24 @@
+<div class="utility">
+  <div class="wrap utility-inner">
+    <p>{{ clinic.name }} · {{ clinic.hours }}</p>
+    <a href="{{ url_for('admin_login') }}">Staff sign in</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="32" height="32">
+      <span>
+        <strong>Careline</strong>
+        <small>Virtual queue</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="{{ url_for('index') }}#how">How it works</a>
+      <a href="{{ url_for('index') }}#departments">Departments</a>
+      <a href="{{ url_for('history') }}">Queue history</a>
+      <a class="btn btn-primary" href="{{ url_for('join') }}">Join virtual queue</a>
+    </nav>
+  </div>
+</header>

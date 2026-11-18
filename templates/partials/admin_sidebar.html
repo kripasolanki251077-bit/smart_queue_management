@@ -1,0 +1,23 @@
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="28" height="28">
+    <div>
+      <strong>Careline</strong>
+      <small>Staff desk</small>
+    </div>
+  </div>
+  <nav class="side-nav">
+    <a href="{{ url_for('admin_dashboard') }}" class="{% if active == 'desk' %}is-active{% endif %}">Queue desk</a>
+    <a href="{{ url_for('admin_analytics') }}" class="{% if active == 'analytics' %}is-active{% endif %}">Analytics</a>
+    <a href="{{ url_for('index') }}" target="_blank" rel="noreferrer">Public site</a>
+  </nav>
+  {% block sidebar_extra %}{% endblock %}
+  <div class="sidebar-foot">
+    <p>{{ current_admin.name }}</p>
+    <p class="fine">{{ current_admin.role }}{% if not current_admin.can_prioritize %} · cannot set priority{% endif %}</p>
+    <form method="post" action="{{ url_for('admin_logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-quiet" type="submit">Sign out</button>
+    </form>
+  </div>
+</aside>
